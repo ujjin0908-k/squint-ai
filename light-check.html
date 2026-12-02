@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI Light Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.result{font-size:15px;margin:0}
+.result b{font-size:20px;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:300px}
+.pad button{justify-content:center;padding:0 6px;font-size:13px}
+.pad span{display:grid;place-items:center;font-size:12px;color:var(--mute);text-align:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td button{min-height:28px;padding:0 10px}
+.ok{color:light-dark(#16794c,#5fd39b);font-weight:800}
+.no{color:var(--warm);font-weight:800}
+.tally{font-size:18px;font-weight:800;margin:0 0 8px}
+details{background:var(--panel);border-radius:12px;padding:12px 16px;margin-top:20px}
+details li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Light test</h1><p>Can Squint find where the light comes from? Runs on your device.</p><a href="index.html">Home</a><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="index.html#feedback">Feedback</a></header>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>Drop a test photo here</b>or choose a file, or paste an image</div>
+      <canvas id="view" hidden aria-label="Your photo with Squint's guess of the light direction"></canvas>
+    </div>
+    <div class="side">
+      <div class="row">
+        <label class="file">Choose photo<input type="file" id="file" accept="image/*"></label>
+        <button id="sample">Try a sample</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="out" hidden>
+        <p class="result" id="result"></p>
+        <h2 id="show-h" style="margin-top:14px">Show</h2>
+        <div class="seg" id="shows" role="group" aria-labelledby="show-h">
+          <button data-s="photo" aria-pressed="true">Photo + guess</button>
+          <button data-s="normals" aria-pressed="false">Surface directions</button>
+          <button data-s="shade" aria-pressed="false">Predicted shading</button>
+        </div>
+        <p class="hint" id="explain"></p>
+        <h2 style="margin-top:14px">Where was the lamp really?</h2>
+        <div class="pad" id="pad"></div>
+        <p class="hint">Click it to score this guess. Correct = within 45°.</p>
+      </div>
+    </div>
+  </div>
+
+  <section style="margin-top:28px">
+    <h2>Scorecard</h2>
+    <p class="tally" id="tally"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Photo</th><th>Lamp</th><th>Guess</th><th>Off by</th><th>Fit</th><th></th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="row" style="margin-top:10px">
+      <button id="copy">Copy as table for Obsidian</button>
+      <button id="clear">Clear scorecard</button>
+    </div>
+  </section>
+
+  <details>
+    <summary><b>How to shoot the 20 test photos</b></summary>
+    <ul>
+      <li>One lamp, other lights off, about 1 m from the subject. Phone camera, no flash.</li>
+      <li>8 faces (yours or friends'), 6 statues or figurines, 6 objects (fruit, a mug, a ball). Plain background helps.</li>
+      <li>Put the lamp clearly to one side, above or below, not right behind the camera. Spread the 20 across all 8 directions.</li>
+      <li>Write the lamp's direction as seen in the photo (e.g. "upper left") in the file name, e.g. <code>mug-upper-left.jpg</code>.</li>
+      <li>Then load each photo here, click where the lamp really was, and watch the tally. Go = 16 of 20.</li>
+    </ul>
+  </details>
+</main>
+<script type="module" src="light-check.js"></script>
+</body>
+</html>

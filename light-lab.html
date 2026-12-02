@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI Light Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#view{cursor:crosshair}
+.twin{background:var(--panel);border-radius:14px;padding:10px;display:grid;justify-items:center;gap:4px}
+#twin{width:260px;height:220px;max-width:100%;touch-action:none;cursor:grab;border-radius:10px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:300px}
+.pad button{justify-content:center;padding:0 6px;font-size:13px;min-height:36px}
+.pad span{display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.legend li{display:flex;gap:8px;align-items:center}
+.legend i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 12px Archivo;font-style:normal;border:1px solid var(--line)}
+.explain{background:var(--panel);border-radius:12px;padding:12px;font-size:14px}
+.explain b{font-size:16px}
+.chips{display:flex;gap:8px;margin:6px 0}
+.chips div{font-size:12px;color:var(--mute)}
+.chips i{display:block;width:64px;height:32px;border-radius:6px;border:1px solid var(--line);margin-bottom:2px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Light Lab</h1><p>See where the light is, name its parts, move it.</p><a href="index.html">Home</a><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="index.html#feedback">Feedback</a></header>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>Drop a reference here</b>or choose a file, or paste an image</div>
+      <canvas id="view" hidden aria-label="Your reference. Click a spot to have its colour explained."></canvas>
+    </div>
+    <div class="side">
+      <div class="row">
+        <label class="file">Choose image<input type="file" id="file" accept="image/*"></label>
+        <button id="sample">Try a sample</button>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="out" hidden>
+        <div class="seg" id="views" role="group" aria-label="Show">
+          <button data-v="labels" aria-pressed="true">Light labels</button>
+          <button data-v="relight" aria-pressed="false">Relight</button>
+          <button data-v="photo" aria-pressed="false">Photo</button>
+        </div>
+        <p class="hint" id="hint"></p>
+        <div class="twin" style="margin-top:12px">
+          <canvas id="twin" width="520" height="440" aria-label="Sphere twin: a ball lit the same way. Drag on it to move the light."></canvas>
+          <span class="hint" id="twin-cap"></span>
+        </div>
+        <div class="pad" id="pad" style="margin-top:10px" aria-label="Set the light direction"></div>
+        <div class="row" style="margin-top:8px"><button id="reset"></button></div>
+        <ul class="legend" id="legend" style="margin-top:14px"></ul>
+        <div class="explain" id="explain" style="margin-top:14px">Click any spot on the picture to have its colour explained.</div>
+        <h2 style="margin-top:16px">Do the labels look right?</h2>
+        <div class="row"><button id="yes">Yes</button><button id="no">No</button><button id="undo">Undo last</button></div>
+        <p class="hint" id="tally"></p>
+        <div class="explain" id="teacher" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="light-lab.js"></script>
+</body>
+</html>

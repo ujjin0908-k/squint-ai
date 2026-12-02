@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+#view,#drill{cursor:crosshair}
+.steps button[disabled]{opacity:.45;cursor:not-allowed}
+.score{font-size:28px;font-weight:800;margin:0;line-height:1.1}
+.spots{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px;font-size:14px}
+.spots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font:800 12px Archivo;font-style:normal;color:#fff;margin-right:6px}
+.prompt{background:var(--panel);border-radius:12px;padding:10px 12px;font-weight:600;margin:0}
+section{margin-top:32px}
+.drills{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:860px){.drills{grid-template-columns:minmax(0,1fr)}}
+.dstage{background:var(--panel);border-radius:14px;display:grid;place-items:center;min-height:200px;overflow:hidden}
+#drill{display:block;max-width:100%;max-height:60vh;height:auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px;position:relative}
+.card img{display:block;width:100%}
+.card p{margin:0;padding:6px 8px}
+.card button{position:absolute;top:6px;right:6px;min-height:28px;padding:0 10px;background:var(--bg)}
+.week{grid-column:1/-1;font-weight:800;margin:8px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Practice</h1><p>Paint a study, photograph it, see where your values drift.</p><a href="index.html">Home</a><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="index.html#feedback">Feedback</a></header>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>Choose a reference to study</b>or press "Try a sample"</div>
+      <canvas id="view" hidden aria-label="The reference, your study, or the difference between them"></canvas>
+    </div>
+    <div class="side">
+      <div class="row">
+        <label class="file">Choose reference<input type="file" id="ref-file" accept="image/*"></label>
+        <button id="sample">Try a sample</button>
+      </div>
+      <div id="work" hidden>
+        <h2 id="steps-h">Step</h2>
+        <div class="seg steps" id="steps" role="group" aria-labelledby="steps-h">
+          <button data-s="1">1 · 2 values</button>
+          <button data-s="2">2 · 3 values</button>
+          <button data-s="3">3 · Full study</button>
+        </div>
+        <p class="hint" id="step-hint"></p>
+        <div class="row" style="margin-top:10px">
+          <label class="file" id="study-label">Upload my study<input type="file" id="study-file" accept="image/*"></label>
+        </div>
+        <div id="corner-box" hidden style="margin-top:10px">
+          <p class="prompt" id="prompt"></p>
+          <div class="row" style="margin-top:6px"><button id="straight">It's already straight</button><button id="redo">Redo corners</button></div>
+        </div>
+        <div id="result" hidden style="margin-top:14px">
+          <p class="score" id="score"></p>
+          <p class="hint" id="score-hint"></p>
+          <ul class="spots" id="spots"></ul>
+          <div class="seg" id="modes" role="group" aria-label="Show" style="margin-top:10px">
+            <button data-m="diff">Difference</button>
+            <button data-m="ghost">Ghost</button>
+            <button data-m="target">Reference</button>
+          </div>
+          <div id="ghost-box" hidden style="margin-top:8px">
+            <label for="ghost">Reference over my study <output id="ghost-o"></output></label>
+            <input type="range" id="ghost" min="0" max="100" value="50">
+          </div>
+          <div class="row" style="margin-top:10px"><button id="keep">Save to progress gallery</button></div>
+          <div class="prompt" id="teacher" style="margin-top:14px;font-weight:400"></div>
+        </div>
+        <p id="status" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="drill-sec" hidden>
+    <h2>Eye drills</h2>
+    <div class="drills">
+      <div class="dstage"><canvas id="drill" aria-label="Drill picture"></canvas></div>
+      <div class="side">
+        <div class="seg" id="drill-kind" role="group" aria-label="Drill">
+          <button data-d="lighter" aria-pressed="true">Which is lighter?</button>
+          <button data-d="darkest" aria-pressed="false">Find the darkest dark</button>
+        </div>
+        <p class="prompt" id="drill-q"></p>
+        <div class="row" id="ab"><button id="pick-a">A</button><button id="pick-b">B</button></div>
+        <p id="drill-a" role="status"></p>
+        <div class="row"><button id="next">Next question</button></div>
+        <p class="hint" id="drill-score"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Progress gallery</h2>
+    <p class="hint" id="trend"></p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+<script type="module" src="practice.js"></script>
+</body>
+</html>

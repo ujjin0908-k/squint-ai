@@ -1,0 +1,20 @@
+# Cloudflare Worker: serves the Squint site and the /api/* endpoints (AI teacher, feedback).
+# Setup and deploy steps: README → "Put the beta online".
+name = "squint-ai"
+main = "worker/index.js"
+compatibility_date = "2026-11-15"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Daily counters for the teacher's limits, and beta feedback.
+# Replace the id with the one printed by: npx wrangler kv namespace create SQUINT
+[[kv_namespaces]]
+binding = "SQUINT"
+id = "50385388156940beae5998aceecbd557"
+
+[vars]
+DAILY_LIMIT = "200"        # teacher answers per day, whole site
+PER_VISITOR_LIMIT = "10"   # teacher answers per day, per visitor

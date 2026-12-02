@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI Structure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.angles div{background:var(--panel);border-radius:10px;padding:8px 10px}
+.angles b{display:block;font-size:22px;line-height:1.1}
+.angles span{font-size:13px;color:var(--mute)}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:300px}
+.pad button{justify-content:center;padding:0 6px;font-size:13px;min-height:36px}
+.pad span{display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale button{justify-content:center;padding:0;min-height:40px;font-weight:800}
+.prompt{background:var(--panel);border-radius:12px;padding:10px 12px;font-weight:600;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Structure</h1><p>Loomis, Asaro planes and rhythm lines on a real face.</p><a href="index.html">Home</a><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="index.html#feedback">Feedback</a></header>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>Drop a face reference here</b>or choose a file, or paste an image. Works best on photos and statues; drawn and anime faces often aren't found.</div>
+      <canvas id="view" hidden aria-label="Your reference with construction layers drawn on it"></canvas>
+    </div>
+    <div class="side">
+      <div class="row"><label class="file">Choose image<input type="file" id="file" accept="image/*"></label></div>
+      <p id="status" role="status"></p>
+      <div id="out" hidden>
+        <h2 id="layers-h">Layers (in teaching order)</h2>
+        <div class="seg" id="layers" role="group" aria-labelledby="layers-h">
+          <button data-l="loomis" aria-pressed="true">1 · Loomis</button>
+          <button data-l="asaro" aria-pressed="false">2 · Asaro planes</button>
+          <button data-l="reilly" aria-pressed="false">3 · Rhythm lines</button>
+        </div>
+        <p class="hint" id="layer-hint"></p>
+        <div style="margin-top:10px">
+          <label for="fade">Photo <output id="fade-o"></output></label>
+          <input type="range" id="fade" min="0" max="100" value="70">
+        </div>
+        <div id="asaro-box" hidden>
+          <label for="size">Plane size <output id="size-o"></output></label>
+          <input type="range" id="size" min="10" max="40" value="22">
+          <p class="hint">Bigger = fewer, simpler planes. Light for the planes:</p>
+          <div class="pad" id="pad"></div>
+        </div>
+        <h2 style="margin-top:14px">Head angle</h2>
+        <div class="angles" id="angles"></div>
+        <h2 style="margin-top:14px">Plane value quiz</h2>
+        <p class="prompt" id="quiz-q">Press "New plane". Then judge how light the outlined plane is in the photo.</p>
+        <div class="scale" id="scale" style="margin-top:6px" hidden></div>
+        <p id="quiz-a" role="status"></p>
+        <div class="row"><button id="quiz-new">New plane</button></div>
+        <p class="hint" id="quiz-score"></p>
+        <h2 style="margin-top:14px">Do the layers line up?</h2>
+        <div class="row"><button id="yes">Yes</button><button id="no">No</button><button id="undo">Undo last</button></div>
+        <p class="hint" id="tally"></p>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module" src="structure.js"></script>
+</body>
+</html>

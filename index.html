@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI</title>
+<meta name="description" content="Upload any reference. Squint breaks down its light, shadow and structure step by step, then checks your own study against it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0}
+.lede{font-size:19px;color:var(--mute);max-width:60ch;margin:10px 0 16px}
+.cta{display:flex;flex-wrap:wrap;gap:8px}
+.cta a{font:600 15px Archivo,sans-serif;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.cta a.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}
+.strip figure{margin:0}
+.strip canvas{width:100%;height:auto;display:block;border-radius:12px}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:4px}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+section{margin-top:44px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0 0 10px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tool{border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);display:block}
+.tool:hover{border-color:var(--ink)}
+.tool b{font-size:19px;display:block;margin-bottom:4px}
+.tool span{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps div{background:var(--panel);border-radius:14px;padding:16px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:10px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Squint AI</h1><p>Beta</p><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="#feedback">Feedback</a></header>
+
+  <div class="hero">
+    <h1>Learn to see light.</h1>
+    <p class="lede">Upload any reference. Squint breaks down its light, shadow and structure step by step, lets you move the light, then checks your own study against it.</p>
+    <div class="cta"><a class="main" href="basics.html">Start with a reference</a><a href="light-lab.html">Open Light Lab</a><a href="practice.html">Check my study</a></div>
+    <div class="strip" id="strip" aria-label="Squint on a sample ball: the picture, then 2 values, 3 values and the five parts of the light"></div>
+  </div>
+
+  <section>
+    <h2>Four tools, one habit each</h2>
+    <p>Artists don't see better than beginners. They have better habits for looking and checking. Each tool trains one.</p>
+    <div class="tools">
+      <a class="tool" href="basics.html"><b>Basics</b><span>Squint at any reference: 2, 3 or 5 values, blocky planes, its palette sorted warm and cool, saturation.</span></a>
+      <a class="tool" href="light-lab.html"><b>Light Lab</b><span>Where the light comes from, the five parts of the light on your reference, a ball lit the same way. Move the light; tap a colour to learn why it looks that way.</span></a>
+      <a class="tool" href="practice.html"><b>Practice</b><span>Photograph your study. Squint straightens it, compares values and circles where you drifted. Eye drills and a weekly gallery.</span></a>
+      <a class="tool" href="structure.html"><b>Structure</b><span>Loomis lines, Asaro planes and rhythm lines on a real face, the head's angle, and a plane value quiz.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How a study goes</h2>
+    <div class="steps">
+      <div><b>1 · Squint</b>Turn the reference into 2 values, then 3. See the big light and shadow shapes before any detail.</div>
+      <div><b>2 · See the light</b>Find the light's direction and name every part: highlight, light, core shadow, reflected light, cast shadow.</div>
+      <div><b>3 · Check yourself</b>Paint, photograph, compare. Fix the biggest drift, then unlock the next step. Ask the AI teacher when you're stuck.</div>
+    </div>
+  </section>
+
+  <section id="demo" hidden>
+    <h2>One minute of Squint</h2>
+    <video id="video" controls muted playsinline preload="metadata" src="media/squint-demo.webm"></video>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Your pictures stay with you</h2>
+      <p>Squint runs in your browser. Your references and studies are not uploaded, except when you press "Ask the teacher": then that picture and Squint's measurements go to Claude (by Anthropic) for one answer. The gallery and your progress are kept in your browser only.</p>
+      <p>Squint works best on photos and statues. Its maps are guides, not truth: the 3D shape is a computer's guess.</p>
+    </div>
+    <div id="feedback">
+      <h2>Beta feedback</h2>
+      <form id="fb">
+        <label for="fb-text">What helped, what confused you, what's missing?</label>
+        <textarea id="fb-text" maxlength="2000" required></textarea>
+        <label for="fb-page">Which tool?</label>
+        <select id="fb-page"><option>All of it</option><option>Basics</option><option>Light Lab</option><option>Practice</option><option>Structure</option></select>
+        <label for="fb-rating">How useful was Squint for your drawing?</label>
+        <select id="fb-rating"><option value="0">Skip</option><option value="1">1 · not useful</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 · very useful</option></select>
+        <div class="row"><button type="submit">Send feedback</button></div>
+        <p id="fb-status" role="status" class="hint"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer>Squint AI is a student project in beta. Made in Kyoto.</footer>
+</main>
+<script type="module" src="landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squint AI Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><h1>Basics</h1><p>Squint, values and colour. Everything runs on your device; nothing is uploaded.</p><a href="index.html">Home</a><a href="basics.html">Basics</a><a href="light-lab.html">Light Lab</a><a href="practice.html">Practice</a><a href="structure.html">Structure</a><a href="index.html#feedback">Feedback</a></header>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><b>Drop a reference here</b>or choose a file, or paste an image</div>
+      <canvas id="view" hidden aria-label="Your reference, shown in the chosen study mode"></canvas>
+    </div>
+    <div class="side">
+      <div class="row">
+        <label class="file">Choose image<input type="file" id="file" accept="image/*"></label>
+        <button id="sample">Try a sample</button>
+      </div>
+      <div>
+        <h2 id="view-h">Study</h2>
+        <div class="seg" id="views" role="group" aria-labelledby="view-h">
+          <button data-v="values" aria-pressed="true">Values</button>
+          <button data-v="planes" aria-pressed="false">Blocky planes</button>
+          <button data-v="colour" aria-pressed="false">Colour</button>
+          <button data-v="warmcool" aria-pressed="false">Warm / cool</button>
+          <button data-v="blocks" aria-pressed="false">Flat colour blocks</button>
+          <button data-v="saturation" aria-pressed="false">Saturation</button>
+        </div>
+        <p class="hint" id="explain"></p>
+      </div>
+      <div id="k-box">
+        <h2 id="k-h">Number of values</h2>
+        <div class="seg" id="ks" role="group" aria-labelledby="k-h">
+          <button data-k="2" aria-pressed="false">2</button>
+          <button data-k="3" aria-pressed="true">3</button>
+          <button data-k="5" aria-pressed="false">5</button>
+          <button data-k="0" aria-pressed="false">Full</button>
+        </div>
+      </div>
+      <div>
+        <label for="blur">Squint <output id="blur-o"></output></label>
+        <input type="range" id="blur" min="0" max="20" value="4">
+        <p class="hint">Blur hides small details so you see the big shapes, like squinting.</p>
+      </div>
+      <div id="block-box" hidden>
+        <label for="block">Block size <output id="block-o"></output></label>
+        <input type="range" id="block" min="8" max="48" step="4" value="20">
+      </div>
+      <div class="row">
+        <button id="hold">Hold to see original</button>
+        <button id="save">Download this view</button>
+      </div>
+      <div id="pal-box" hidden>
+        <h2>Palette</h2>
+        <div id="pal"></div>
+        <div class="row" style="margin-top:8px">
+          <button id="copy">Copy hex codes</button>
+          <button id="sheet">Download swatch sheet</button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
